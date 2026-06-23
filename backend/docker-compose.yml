@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend
+  backend:
+    build: .
+    container_name: price-tracker-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=True
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_ENABLED=True
+    volumes:
+      - ./:/app
+      - ../ml_pipeline:/ml_pipeline
+    depends_on:
+      - redis
+    networks:
+      - price-tracker-network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: price-tracker-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - price-tracker-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+networks:
+  price-tracker-network:
+    driver: bridge
+
+volumes:
+  redis-data:

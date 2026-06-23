@@ -1,0 +1,23 @@
+# FastAPI Backend Requirements
+# Phase 3 - RESTful API Development
+
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# ML/Data Processing
+tensorflow==2.15.0
+scikit-learn==1.4.0
+numpy==1.26.3
+pandas==2.2.0
+
+# Data Source
+yfinance==0.2.36
+
+# Caching (Optional)
+redis==5.0.1
+
+# Utilities
+python-dotenv==1.0.0
